@@ -6,7 +6,7 @@ This repository is a kit for a chat agent that answers from its owner's own mate
 
 **"Build me an agent."** Walk through this list with them, one step at a time:
 
-1. Before you install anything, tell them where the agent lives: it is a Claude Code session on a computer, by default this one, and it answers only while that session is open and the computer is awake. Ask whether that is fine for them. If not, or if they are not sure, go through "Where Should It Live?" in the README with them. Trying it here first and moving it later works too, and the README has the steps for the move.
+1. Before you install anything, tell them where the agent lives: it is a Claude Code session on a computer, by default this one, and it answers only while that session is open and the computer is awake. Ask whether that is fine for them. If not, or if they are not sure, go through "Where Should It Live?" in the README with them. Tell them that it can move later: to another computer or a rented server, or, when they are the only one who talks to it, into the cloud ([CLOUD.md](CLOUD.md)). **Wherever it will live in the end, make it work on this computer first,** and go through all the steps below before you start on a move.
 2. Ask what the agent should know and who will talk to it. Ask for Slack or Telegram. If other people will talk to it, tell them now to plan for an API key from the Claude Console instead of their Claude plan (README, "Who Pays for the Answers?").
 3. `bun install`, then `cp agent.config.example.json agent.config.json`.
 4. Put or link their material into `knowledge/`. Turn PDFs and Word files into Markdown first. List every source in `agent.config.json`: most important first, with an honest `about` line. `quote` is `short` for anything they sell or keep to themselves, `free` for what is public anyway. Ask when you are not sure.
@@ -15,7 +15,7 @@ This repository is a kit for a chat agent that answers from its owner's own mate
 7. `bun run doctor` until it shows no ✘.
 8. Replace `evals/questions.json` with questions about their material (see `evals/README.md`), then `bun run eval`. It asks the real model and costs money, so say so first. The last line of the output is the cost.
 9. Tune the agent with them: see the next part. This needs no chat app.
-10. Tell them to run `bun run start` in a terminal of their own. You cannot do it for them: it needs a real terminal and three confirmations. Say once more that the agent stops when they close that window, and offer to help them move it to the place they chose in step 1.
+10. Tell them to run `bun run start` in a terminal of their own. You cannot do it for them: it needs a real terminal and three confirmations. Say once more that the agent stops when they close that window, and offer to help them move it to the place they chose in step 1, once it has answered them in the chat.
 
 **"Tune the agent"**, also "tune the answers", "they are too long", "make it friendlier", "it should ask first". Do this with them, at any time and as often as they like:
 
@@ -28,6 +28,8 @@ This repository is a kit for a chat agent that answers from its owner's own mate
 They can also do it without you: `bun run tune` in their own terminal, or the word `tune` in their private chat with the agent. The live agent offers it by itself on its first start.
 
 **An older copy of this kit** gets the tuning like this: commit or copy their own changes first, then `git pull`, `bun install`, `bun test`. The setting `answers` of the first version is read as `preferences`. If they changed `src/` or rebuilt it, merge by hand: `src/tuning.ts`, the `tune` tool and the fields `preferences` and `tuning` in `src/channel.ts`, `preferences` in `src/config.ts`, and `offerTuning()` in `src/server.ts`. Then tune with them.
+
+**"Build me the cloud version"**, also "it should run without my computer". [CLOUD.md](CLOUD.md) describes one idea for it, with Cloudflare: instructions, and no code. First go through "Is It for You?" on that page with them, because it is for one person and for Slack only. Then the agent has to work on this computer. If it doesn't yet, do the list above with Slack, say why, and build the cloud version after that.
 
 **"Put this into my project."** `src/` has no ties to the rest except `agent.config.json` and the folders `audit/`, `memory/` and `inbox/`. Copy `src/`, `scripts/`, `.mcp.json`, `sandbox.json`, `agent/` and the two hooks with their entries in `.claude/settings.json`. Merge settings, never overwrite them.
 
@@ -59,7 +61,7 @@ To move it to another harness, keep `src/channel.ts` and replace `notify`: it ge
 - **The allowlist is not a tool.** Neither are the config and the tokens. The one exception is `tune`: it can write `preferences` in the config and nothing else. The server takes it only from the owner's user ID in the private chat, refuses it in a turn that read a page or a file, and tells the owner what was saved. Keep all three.
 - **Do not declare `claude/channel/permission`.** It would let people in the chat approve tool calls.
 - **Stay on version 1 of `@modelcontextprotocol/sdk`.** Claude Code does not register a server as a channel when it speaks the MCP protocol revision 2026-07-28 ([MCP docs](https://code.claude.com/docs/en/mcp#push-messages-with-channels)). Version 1 of the SDK does not speak it.
-- **No private data in the repository.** `knowledge/`, `audit/`, `memory/`, `inbox/` and `agent.config.json` are ignored by Git. Keep it that way.
+- **No private data in the repository.** `knowledge/`, `audit/`, `memory/`, `inbox/` and `agent.config.json` are ignored by Git. Keep it that way. The one exception is somebody's own private repository for the cloud version ([CLOUD.md](CLOUD.md)).
 - A new rule needs a test that fails without it.
 
 ## Commands
