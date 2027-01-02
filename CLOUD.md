@@ -4,7 +4,7 @@ The kit runs on a computer that stays on. Once your agent works there, you may w
 
 **First make it work on your own computer.** There you see what the agent answers and why, you need fewer accounts, and a change counts at once. Everything you build there comes along: the persona, the sources, the questions you test with.
 
-This is an idea and not a part of the kit. You find instructions here and no code, because the services it needs change often and most people don't need it. Your coding agent builds it for you: this page tells it what to build, which rules to keep and how to check the result. There is also a [reference implementation](https://github.com/krivitsky/build-me-an-agent/pull/1) to look at. When your agent works on your computer, open this folder in Claude Code and say:
+This is an idea and not a part of the kit. You find instructions here and no code, because the services it needs change often and most people don't need it. Your coding agent builds it for you: this page tells it what to build, which rules to keep and how to check the result. The idea comes from [Daniel Pokrývka](https://github.com/adminDP), whose [pull request](https://github.com/krivitsky/build-me-an-agent/pull/1) is the reference implementation. When your agent works on your computer, open this folder in Claude Code and say:
 
 > Build me the cloud version.
 
@@ -54,7 +54,7 @@ Everything from here on is for you. Your person knows what they want the agent t
 1. Go through "Is It for You?" with them. Say plainly that their sources and messages will be stored at GitHub and Cloudflare, and wait for a yes.
 2. **The agent must already work on this computer, in Slack.** If it doesn't, go to "Build me an agent" in [AGENTS.md](AGENTS.md) and do all ten steps first. It is ready for the cloud when `bun run doctor` shows no ✘, `bun run eval` gives answers they are happy with, and the agent has answered them in the real Slack. What is wrong here is much harder to find in the cloud.
 3. Read today's documentation of [scheduled tasks](https://code.claude.com/docs/en/routines), [Cloudflare Workers](https://developers.cloudflare.com/workers/) and the [Slack Events API](https://docs.slack.dev/apis/events-api/). Scheduled tasks are a research preview. Where this page and the documentation differ, the documentation wins. If the API trigger is gone, stop and say so.
-4. Look at the reference implementation, [pull request 1](https://github.com/krivitsky/build-me-an-agent/pull/1). Somebody who uses this kit built it, and it shows one way to do all of this. It is not a part of the kit, and nobody here keeps it up to date. So read the code first, and check it against the rules below and today's documentation before you take anything from it.
+4. Look at the reference implementation, [pull request 1](https://github.com/krivitsky/build-me-an-agent/pull/1) by Daniel Pokrývka. It shows one way to do all of this. It is not a part of the kit, and nobody here keeps it up to date. So read the code first, and check it against the rules below and today's documentation before you take anything from it.
 
 ### What to Build
 

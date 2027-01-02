@@ -22,7 +22,7 @@ You don't have to type much of it. Open this folder in Claude Code or another co
 8. [Running It in a Sandbox](#running-it-in-a-sandbox)
 9. [Privacy: What It Stores, and for How Long](#privacy-what-it-stores-and-for-how-long)
 10. [Does It Work? Tests and Evals](#does-it-work-tests-and-evals)
-11. [Where Should It Live?](#where-should-it-live)
+11. [Where Should It Live?](#where-should-it-live), with [An Idea for the Cloud](#an-idea-for-the-cloud)
 12. [Build Yours, Step by Step](#build-yours-step-by-step)
 13. [When Something Is Wrong](#when-something-is-wrong)
 14. [What This Kit Does Not Solve](#what-this-kit-does-not-solve)
@@ -41,7 +41,7 @@ We invented this office for a practical reason. None of its rules exist anywhere
 
 Replace the socks with your handbook, your blog, your product or your book, and you have your own agent.
 
-One thing to know before you start: the agent runs on a computer, at first on yours, and it answers only while it is running there. [Where Should It Live?](#where-should-it-live) shows the other places.
+One thing to know before you start: the agent runs on a computer, at first on yours, and it answers only while it is running there. [Where Should It Live?](#where-should-it-live) shows the other places, and there is [an idea for the cloud](#an-idea-for-the-cloud), where no computer of yours has to stay on.
 
 ## What an Agent Is Made Of
 
@@ -532,7 +532,15 @@ The spare computer and the server have a second advantage: the agent can't reach
 
 I haven't run this kit on a rented server myself yet. If you do, please tell me how it went.
 
-**If you don't want to look after any computer,** there is [an idea for the cloud](CLOUD.md): each question starts a fresh Claude session there, and a small program at Cloudflare stands between it and Slack. It is for an agent that only you talk to, and your sources and messages are then stored at GitHub and Cloudflare too. Make the agent work on your own computer first. Then open this folder in Claude Code and say "build me the cloud version".
+### An Idea for the Cloud
+
+You can also run the agent without a computer that stays on. Each question then starts a fresh Claude session in the cloud, and a small program at Cloudflare stands between that session and Slack.
+
+The idea comes from [Daniel Pokrývka](https://github.com/adminDP), who tried this kit and then built a cloud version of it. I don't run it myself, so its code is not a part of the kit. Instead, [CLOUD.md](CLOUD.md) tells your coding agent how to build it for you, and [Daniel's pull request](https://github.com/krivitsky/build-me-an-agent/pull/1) is there as a reference.
+
+It fits when you are the only one who talks to the agent, and you use Slack. Your sources and messages are then stored at GitHub and Cloudflare too.
+
+Make the agent work on your own computer first. Then open this folder in Claude Code and say "build me the cloud version".
 
 Anthropic also hosts two alternatives:
 
